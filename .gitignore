@@ -1,4 +1,5 @@
 
+exercicios/
 # Dependências (reinstaladas com composer install / npm install)
 vendor/
 node_modules/
