@@ -1,0 +1,15 @@
+
+# Dependências (reinstaladas com composer install / npm install)
+vendor/
+node_modules/
+
+# Segredos e configuração local
+.env
+
+# Banco local e dados brutos do INEP (arquivos grandes, baixados de novo quando precisar)
+*.sqlite
+data/raw/
+
+# Lixo do sistema
+Thumbs.db
+.DS_Store
