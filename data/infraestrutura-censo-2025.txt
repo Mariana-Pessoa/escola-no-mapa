@@ -1,0 +1,222 @@
+INFRAESTRUTURA NO CENSO ESCOLAR 2025 (Tabela de Escola)
+Gerado pelo Claude em 2026-12-17 a partir do dicionário de dados e de Tabela_Escola_2025_V2.csv.
+
+Escolas do Rio em atividade: 1914 públicas (federal + estadual + municipal) e 1983 privadas.
+Colunas: % de escolas que TÊM o item (para quantidades QT_: % com 1 ou mais), entre as que responderam.
+Marcas:  [básico] 95% ou mais nas duas redes  ·  [raro] menos de 5% nas duas redes  ·  [diferencia] diferença de 30 pontos ou mais entre as redes
+Só entram variáveis coletadas em 2025. "88888" (valor extremo marcado pelo INEP) e células vazias foram desconsiderados.
+
+====================================================================================================
+LOCAL DE FUNCIONAMENTO DO PRÉDIO  (10 itens)
+====================================================================================================
+ Pública  Privada                 Coluna  →  descrição
+     98%      99%  [básico]       IN_LOCAL_FUNC_PREDIO_ESCOLAR  →  Local de funcionamento da escola - Prédio Escolar
+  código   código                 TP_OCUPACAO_PREDIO_ESCOLAR  →  Forma de ocupação do Prédio escolar  (valores são códigos: ver o dicionário)
+      0%       0%  [raro]         IN_LOCAL_FUNC_SOCIOEDUCATIVO  →  Local de funcionamento da escola - Unidade de Atendimento socioeducativo
+      1%       0%  [raro]         IN_LOCAL_FUNC_UNID_PRISIONAL  →  Local de funcionamento da escola - Unidade Prisional
+      1%       0%  [raro]         IN_LOCAL_FUNC_PRISIONAL_SOCIO  →  Local de funcionamento da escola - Unidade Prisional ou Unidade de atendimento socioeducativo
+      0%       0%  [raro]         IN_LOCAL_FUNC_GALPAO  →  Local de funcionamento da escola - Galpão/Rancho/Paiol/Barracão
+  código   código                 TP_OCUPACAO_GALPAO  →  Forma de ocupação do Galpão/Rancho/Paiol/Barracão  (valores são códigos: ver o dicionário)
+      1%       1%  [raro]         IN_LOCAL_FUNC_SALAS_OUTRA_ESC  →  Local de funcionamento da escola - Salas em outra escola
+      1%       7%                 IN_LOCAL_FUNC_OUTROS  →  Local de funcionamento da escola - Outros
+     10%       2%                 IN_PREDIO_COMPARTILHADO  →  Prédio compartilhado com outra escola
+
+====================================================================================================
+ÁGUA, ENERGIA, ESGOTO E LIXO  (25 itens)
+====================================================================================================
+ Pública  Privada                 Coluna  →  descrição
+    100%     100%  [básico]       IN_AGUA_POTAVEL  →  Fornece água potável para o consumo humano
+    100%      99%  [básico]       IN_AGUA_REDE_PUBLICA  →  Abastecimento de água - Rede pública
+      0%       1%  [raro]         IN_AGUA_POCO_ARTESIANO  →  Abastecimento de água - Poço artesiano
+      1%       3%  [raro]         IN_AGUA_CACIMBA  →  Abastecimento de água - Cacimba/Cisterna/Poço
+      0%       0%  [raro]         IN_AGUA_FONTE_RIO  →  Abastecimento de água - Fonte/Rio/Igarapé/Riacho/Córrego
+      0%       0%  [raro]         IN_AGUA_INEXISTENTE  →  Abastecimento de água - Não há abastecimento de água
+      0%       1%  [raro]         IN_AGUA_CARRO_PIPA  →  Abastecimento de água - Carro-pipa
+    100%      99%  [básico]       IN_ENERGIA_REDE_PUBLICA  →  Abastecimento de energia elétrica - Rede pública
+      0%       0%  [raro]         IN_ENERGIA_GERADOR_FOSSIL  →  Abastecimento de energia elétrica - Gerador movido a combustível fóssil
+      0%       6%                 IN_ENERGIA_RENOVAVEL  →  Abastecimento de energia elétrica - Fontes de energia renováveis ou alternativas (gerador a biocombustível e/ou biodigestores, eólica, solar, outras)
+      0%       0%  [raro]         IN_ENERGIA_INEXISTENTE  →  Abastecimento de energia elétrica - Não há energia elétrica
+    100%     100%  [básico]       IN_ESGOTO_REDE_PUBLICA  →  Esgoto sanitário - Rede pública
+      0%       0%  [raro]         IN_ESGOTO_FOSSA_SEPTICA  →  Esgoto sanitário - Fossa Séptica
+      0%       0%  [raro]         IN_ESGOTO_FOSSA_COMUM  →  Esgoto sanitário - Fossa rudimentar/comum
+      0%       1%  [raro]         IN_ESGOTO_FOSSA  →  Esgoto sanitário - Fossa
+      0%       0%  [raro]         IN_ESGOTO_INEXISTENTE  →  Esgoto sanitário - Não há esgotamento sanitário
+    100%      99%  [básico]       IN_LIXO_SERVICO_COLETA  →  Destinação do lixo - Serviço de coleta
+      0%       0%  [raro]         IN_LIXO_QUEIMA  →  Destinação do lixo - Queima
+      0%       0%  [raro]         IN_LIXO_ENTERRA  →  Destinação do lixo - Enterra
+      0%       1%  [raro]         IN_LIXO_DESTINO_FINAL_PUBLICO  →  Destinação do lixo - Leva a uma destinação final financiada pelo poder público
+      0%       0%  [raro]         IN_LIXO_DESCARTA_OUTRA_AREA  →  Destinação do lixo - Descarta em outra área
+     13%      49%  [diferencia]   IN_TRATAMENTO_LIXO_SEPARACAO  →  Tratamento do lixo/resíduos que a escola realiza - Separação do lixo/resíduos
+      4%       5%                 IN_TRATAMENTO_LIXO_REUTILIZA  →  Tratamento do lixo/resíduos que a escola realiza - Reaproveitamento/reutilização
+      8%      12%                 IN_TRATAMENTO_LIXO_RECICLAGEM  →  Tratamento do lixo/resíduos que a escola realiza - Reciclagem
+     82%      47%  [diferencia]   IN_TRATAMENTO_LIXO_INEXISTENTE  →  Tratamento do lixo/resíduos que a escola realiza - Não faz tratamento
+
+====================================================================================================
+ACESSIBILIDADE  (12 itens)
+====================================================================================================
+ Pública  Privada                 Coluna  →  descrição
+     64%      55%                 IN_BANHEIRO_PNE  →  Dependências físicas existentes e utilizadas na escola - Banheiro acessível, adequado ao uso de pessoas com deficiência ou mobilidade reduzida
+     50%      75%                 IN_ACESSIBILIDADE_CORRIMAO  →  Recursos de acessibilidade para pessoas com deficiência ou mobilidade reduzida nas vias de circulação interna na escola - Corrimão e guarda corpos
+     15%      12%                 IN_ACESSIBILIDADE_ELEVADOR  →  Recursos de acessibilidade para pessoas com deficiência ou mobilidade reduzida nas vias de circulação interna na escola - Elevador
+     17%      21%                 IN_ACESSIBILIDADE_PISOS_TATEIS  →  Recursos de acessibilidade para pessoas com deficiência ou mobilidade reduzida nas vias de circulação interna na escola - Pisos táteis
+     44%      55%                 IN_ACESSIBILIDADE_VAO_LIVRE  →  Recursos de acessibilidade para pessoas com deficiência ou mobilidade reduzida nas vias de circulação interna na escola - Portas com vão livre de, no mínimo, 80 cm
+     47%      52%                 IN_ACESSIBILIDADE_RAMPAS  →  Recursos de acessibilidade para pessoas com deficiência ou mobilidade reduzida nas vias de circulação interna na escola - Rampas
+      3%       9%                 IN_ACESSIBILIDADE_SINAL_SONORO  →  Recursos de acessibilidade para pessoas com deficiência ou mobilidade reduzida nas vias de circulação interna na escola - Sinalização sonora
+      9%       7%                 IN_ACESSIBILIDADE_SINAL_TATIL  →  Recursos de acessibilidade para pessoas com deficiência ou mobilidade reduzida nas vias de circulação interna na escola - Sinalização tátil (piso/paredes)
+      9%      23%                 IN_ACESSIBILIDADE_SINAL_VISUAL  →  Recursos de acessibilidade para pessoas com deficiência ou mobilidade reduzida nas vias de circulação interna na escola - Sinalização visual (piso/paredes)
+     22%       9%                 IN_ACESSIBILIDADE_INEXISTENTE  →  Recursos de acessibilidade para pessoas com deficiência ou mobilidade reduzida nas vias de circulação interna na escola - Nenhum dos recursos de acessibilidade listados
+      1%       5%  [raro]         IN_ACESSIBILIDADE_SINALIZACAO  →  Recursos de acessibilidade para pessoas com deficiência ou mobilidade reduzida nas vias de circulação interna na escola - Sinalização/alarme luminoso
+     45%      56%                 QT_SALAS_UTILIZADAS_ACESSIVEIS  →  Condições das salas de aula utilizadas na escola (dentro e fora do prédio escolar) - Número de salas de aula com acessibilidade para pessoas com deficiência ou mobilidade reduzida
+
+====================================================================================================
+SALAS (QUANTIDADE E CLIMATIZAÇÃO)  (5 itens)
+====================================================================================================
+ Pública  Privada                 Coluna  →  descrição
+     98%      99%  [básico]       QT_SALAS_UTILIZADAS_DENTRO  →  Número de salas de aula utilizadas na escola - Dentro do prédio
+      4%       5%  [raro]         QT_SALAS_UTILIZADAS_FORA  →  Número de salas de aula utilizadas na escola - Fora do prédio
+    100%     100%  [básico]       QT_SALAS_UTILIZADAS  →  Número de salas de aula utilizadas na escola (dentro e fora do prédio)
+     96%      90%                 QT_SALAS_UTILIZA_CLIMATIZADAS  →  Condições das salas de aula utilizadas na escola (dentro e fora do prédio escolar) - Número de salas de aula climatizadas
+     43%      49%                 QT_SALAS_LEITURA  →  Quantidade de salas de aula com Cantinho da Leitura para a Educação Infantil e o Ensino fundamental (Anos iniciais). Nos Microdados de 2026, esta variável passará a se chamar QT_SALAS_CANT_LEITURA
+
+====================================================================================================
+EQUIPAMENTOS, COMPUTADORES E INTERNET  (32 itens)
+====================================================================================================
+ Pública  Privada                 Coluna  →  descrição
+      8%       4%                 IN_EQUIP_PARABOLICA  →  Equipamentos existentes na escola para uso técnico e administrativo - Antena parabólica
+     99%      93%                 IN_COMPUTADOR  →  Equipamentos existentes na escola para uso técnico e administrativo - Computador
+     81%      58%                 IN_EQUIP_COPIADORA  →  Equipamentos existentes na escola para uso técnico e administrativo - Copiadora
+     85%      73%                 IN_EQUIP_IMPRESSORA  →  Equipamentos existentes na escola para uso técnico e administrativo - Impressora
+     93%      80%                 IN_EQUIP_IMPRESSORA_MULT  →  Equipamentos existentes na escola para uso técnico e administrativo - Impressora Multifuncional
+     49%      59%                 IN_EQUIP_SCANNER  →  Equipamentos existentes na escola para uso técnico e administrativo - Scanner
+      0%       1%  [raro]         IN_EQUIP_NENHUM  →  Nenhum dos equipamentos listados para uso técnico e administrativo - Antena parabólica, Computador, Copiadora, Impressora, Impressora Multifuncional ou Scanner
+     55%      45%                 IN_EQUIP_DVD  →  Equipamentos existentes na escola para o processo ensino e aprendizagem - DVD/Blu-ray
+     55%      45%                 QT_EQUIP_DVD  →  Quantidade de Aparelhos de DVD/Blu-ray
+     91%      90%                 IN_EQUIP_SOM  →  Equipamentos existentes na escola para o processo ensino e aprendizagem - Aparelho de som
+     91%      90%                 QT_EQUIP_SOM  →  Quantidade de Aparelhos de som
+     94%      87%                 IN_EQUIP_TV  →  Equipamentos existentes na escola para o processo ensino e aprendizagem - Aparelho de televisão
+     94%      87%                 QT_EQUIP_TV  →  Quantidade de Aparelhos de televisão
+     12%      12%                 IN_EQUIP_LOUSA_DIGITAL  →  Equipamentos existentes na escola para o processo ensino e aprendizagem - Lousa digital
+     12%      12%                 QT_EQUIP_LOUSA_DIGITAL  →  Quantidade de Lousas digitais
+     96%      71%                 IN_EQUIP_MULTIMIDIA  →  Equipamentos existentes na escola para o processo ensino e aprendizagem - Projetor Multimídia (Datashow)
+     96%      71%                 QT_EQUIP_MULTIMIDIA  →  Quantidade de Projetores Multimídia (Datashow)
+     66%      66%                 IN_DESKTOP_ALUNO  →  Computadores em uso pelos alunos - Computador de mesa (desktop)
+     66%      66%                 QT_DESKTOP_ALUNO  →  Quantidade de computadores em uso pelos alunos - Computador de mesa (desktop)
+     75%      60%                 IN_COMP_PORTATIL_ALUNO  →  Computadores em uso pelos alunos - Computador portátil
+     75%      60%                 QT_COMP_PORTATIL_ALUNO  →  Quantidade de computadores em uso pelos alunos - Computador portátil
+     42%      29%                 IN_TABLET_ALUNO  →  Computadores em uso pelos alunos - Tablet
+     42%      29%                 QT_TABLET_ALUNO  →  Quantidade de computadores em uso pelos alunos - Tablet
+     99%     100%  [básico]       IN_INTERNET  →  Acesso à Internet
+     48%      41%                 IN_INTERNET_ALUNOS  →  Acesso à Internet - Para uso dos alunos
+     99%      98%  [básico]       IN_INTERNET_ADMINISTRATIVO  →  Acesso à Internet - Para uso administrativo
+     81%      72%                 IN_INTERNET_APRENDIZAGEM  →  Acesso à Internet - Para uso nos processos de ensino e aprendizagem
+      7%       8%                 IN_INTERNET_COMUNIDADE  →  Acesso à Internet - Para uso da comunidade
+     41%      37%                 IN_ACESSO_INTERNET_COMPUTADOR  →  Equipamentos que os alunos usam para acessar a internet da escola - Computadores de mesa, portáteis e tablets da escola (no laboratório de informática, biblioteca, sala de aula etc.)
+     12%      18%                 IN_ACES_INTERNET_DISP_PESSOAIS  →  Equipamentos que os alunos usam para acessar a internet da escola - Dispositivos pessoais (computadores portáteis, celulares, tablets etc.)
+  código   código                 TP_REDE_LOCAL  →  Rede local de interligação de computadores  (valores são códigos: ver o dicionário)
+     98%      97%  [básico]       IN_BANDA_LARGA  →  Internet Banda Larga
+
+====================================================================================================
+PROFISSIONAIS DA ESCOLA (FORA OS PROFESSORES)  (18 itens)
+====================================================================================================
+ Pública  Privada                 Coluna  →  descrição
+     60%      82%                 QT_PROF_ADMINISTRATIVOS  →  Quantidade de profissionais que atuam na escola - Auxiliares de secretaria ou auxiliares administrativos, atendentes
+     87%      94%                 QT_PROF_SERVICOS_GERAIS  →  Total de profissionais que atuam na escola - Auxiliar de serviços gerais, porteiro(a), zelador(a), faxineiro(a), jardineiro(a)
+     31%      21%                 QT_PROF_BIBLIOTECARIO  →  Quantidade de profissionais que atuam na escola - Bibliotecário(a), auxiliar de biblioteca ou monitor(a) da sala de leitura
+      1%      11%                 QT_PROF_SAUDE  →  Quantidade de profissionais que atuam na escola - Bombeiro(a) brigadista, profissionais de assistência à saúde (urgência e emergência), Enfermeiro(a), Técnico(a) de enfermagem e socorrista
+     33%      64%  [diferencia]   QT_PROF_COORDENADOR  →  Quantidade de profissionais que atuam na escola - Coordenador(a) de turno/disciplina
+      1%       3%  [raro]         QT_PROF_FONAUDIOLOGO  →  Quantidade de profissionais que atuam na escola - Fonoaudiólogo(a)
+      1%      32%  [diferencia]   QT_PROF_NUTRICIONISTA  →  Quantidade de profissionais que atuam na escola - Nutricionista
+      1%      23%                 QT_PROF_PSICOLOGO  →  Quantidade de profissionais que atuam na escola - Psicólogo(a) Escolar
+     92%      50%  [diferencia]   QT_PROF_ALIMENTACAO  →  Quantidade de profissionais que atuam na escola - Profissionais de preparação e segurança alimentar, cozinheiro(a), merendeiro(a) e auxiliar de cozinha
+     84%      84%                 QT_PROF_PEDAGOGIA  →  Quantidade de profissionais que atuam na escola - Profissionais de apoio e supervisão pedagógica: pedagogo(a), coordenador(a) pedagógico(a), orientador(a) educacional, supervisor(a) escolar e coordenador(a) de área de ensino
+     54%      76%                 QT_PROF_SECRETARIO  →  Quantidade de profissionais que atuam na escola - Secretário(a) escolar
+      5%      10%                 QT_PROF_SEGURANCA  →  Quantidade de profissionais que atuam na escola - Segurança, guarda ou segurança patrimonial
+      6%      20%                 QT_PROF_MONITORES  →  Quantidade de profissionais que atuam na escola - Técnicos(as), monitores(as), supervisores(as) ou auxiliares de laboratório(s), de apoio a tecnologias educacionais ou em multimeios/multimídias eletrônico/digitais
+     93%      79%                 QT_PROF_GESTAO  →  Quantidade de profissionais que atuam na escola - Vice-diretor(a) ou diretor(a) adjunto(a), profissionais responsáveis pela gestão administrativa e/ou financeira
+      2%       9%                 QT_PROF_ASSIST_SOCIAL  →  Quantidade de profissionais que atuam na escola - Orientador(a) comunitário(a) ou assistente social
+      3%       2%  [raro]         QT_PROF_TRAD_LIBRAS  →  Quantidade de profissionais que atuam na escola - Tradutor e Intérprete de Libras para atendimento em outros ambientes da escola que não seja sala de aula
+      2%       5%                 QT_PROF_AGRICOLA  →  Quantidade de profissionais que atuam na escola - Agrônomos(as), horticultores(as), técnicos ou monitores(as) responsáveis pela gestão da área de horta, plantio e/ou produção agrícola
+      0%       1%  [raro]         QT_PROF_REVISOR_BRAILLE  →  Quantidade de profissionais que atuam na escola - Revisor de texto Braille, assistente vidente (assistente de revisão do texto em Braille)
+
+====================================================================================================
+ALIMENTAÇÃO  (1 itens)
+====================================================================================================
+ Pública  Privada                 Coluna  →  descrição
+     99%      46%  [diferencia]   IN_ALIMENTACAO  →  Alimentação escolar para os alunos - PNAE/FNDE
+
+====================================================================================================
+MATERIAL PEDAGÓGICO  (8 itens)
+====================================================================================================
+ Pública  Privada                 Coluna  →  descrição
+     64%      52%                 IN_MATERIAL_PED_MULTIMIDIA  →  Instrumentos e materiais socioculturais e/ou pedagógicos em uso na escola para o desenvolvimento de atividades de ensino e aprendizagem - Acervo multimídia
+     49%      82%  [diferencia]   IN_MATERIAL_PED_INFANTIL  →  Instrumentos e materiais socioculturais e/ou pedagógicos em uso na escola para o desenvolvimento de atividades de ensino e aprendizagem - Brinquedos para Educação Infantil
+     22%      22%                 IN_MATERIAL_PED_CIENTIFICO  →  Instrumentos e materiais socioculturais e/ou pedagógicos em uso na escola para o desenvolvimento de atividades de ensino e aprendizagem - Conjunto de materiais científicos
+     81%      65%                 IN_MATERIAL_PED_DIFUSAO  →  Instrumentos e materiais socioculturais e/ou pedagógicos em uso na escola para o desenvolvimento de atividades de ensino e aprendizagem - Equipamento para amplificação e difusão de som/áudio
+     39%      42%                 IN_MATERIAL_PED_MUSICAL  →  Instrumentos e materiais socioculturais e/ou pedagógicos em uso na escola para o desenvolvimento de atividades de ensino e aprendizagem - Instrumentos musicais para conjunto, banda/fanfarra e/ou aulas de música
+     89%      89%                 IN_MATERIAL_PED_JOGOS  →  Instrumentos e materiais socioculturais e/ou pedagógicos em uso na escola para o desenvolvimento de atividades de ensino e aprendizagem - Jogos Educativos
+     63%      64%                 IN_MATERIAL_PED_ARTISTICAS  →  Instrumentos e materiais socioculturais e/ou pedagógicos em uso na escola para o desenvolvimento de atividades de ensino e aprendizagem - Materiais para atividades culturais e artísticas
+      8%      10%                 IN_MATERIAL_PED_PROFISSIONAL  →  Instrumentos e materiais socioculturais e/ou pedagógicos em uso na escola para o desenvolvimento de atividades de ensino e aprendizagem - Materiais para Educação Profissional
+
+====================================================================================================
+DEPENDÊNCIAS (ESPAÇOS DA ESCOLA)  (40 itens)
+====================================================================================================
+ Pública  Privada                 Coluna  →  descrição
+     82%      70%                 IN_ALMOXARIFADO  →  Dependências físicas existentes e utilizadas na escola - Almoxarifado
+     42%      28%                 IN_AREA_VERDE  →  Dependências físicas existentes e utilizadas na escola - Área de vegetação ou gramado
+     26%      10%                 IN_AREA_PLANTIO  →  Dependências físicas existentes e utilizadas na escola - Área de horta, plantio e/ou produção agrícola
+     39%      21%                 IN_AUDITORIO  →  Dependências físicas existentes e utilizadas na escola - Auditório
+    100%     100%  [básico]       IN_BANHEIRO  →  Dependências físicas existentes e utilizadas na escola - Banheiro
+     53%      82%                 IN_BANHEIRO_EI  →  Dependências físicas existentes e utilizadas na escola - Banheiro adequado à educação infantil
+     98%      82%                 IN_BANHEIRO_FUNCIONARIOS  →  Dependências físicas existentes e utilizadas na escola - Banheiro exclusivo para os funcionários
+     78%      76%                 IN_BANHEIRO_CHUVEIRO  →  Dependências físicas existentes e utilizadas na escola - Banheiro ou vestiário com chuveiro
+     34%      52%                 IN_BIBLIOTECA  →  Dependências físicas existentes e utilizadas na escola - Biblioteca
+     84%      72%                 IN_BIBLIOTECA_SALA_LEITURA  →  Dependências físicas existentes e utilizadas na escola - Biblioteca e/ou Sala de leitura
+     97%      81%                 IN_COZINHA  →  Dependências físicas existentes e utilizadas na escola - Cozinha
+     96%      51%  [diferencia]   IN_DESPENSA  →  Dependências físicas existentes e utilizadas na escola - Despensa
+      0%      10%                 IN_DORMITORIO_ALUNO  →  Dependências físicas existentes e utilizadas na escola - Dormitório de aluno(a)
+      0%       2%  [raro]         IN_DORMITORIO_PROFESSOR  →  Dependências físicas existentes e utilizadas na escola - Dormitório de professor(a)
+     18%      20%                 IN_LABORATORIO_CIENCIAS  →  Dependências físicas existentes e utilizadas na escola - Laboratório de ciências
+     44%      31%                 IN_LABORATORIO_INFORMATICA  →  Dependências físicas existentes e utilizadas na escola - Laboratório de informática
+      2%       4%  [raro]         IN_LABORATORIO_EDUC_PROF  →  Dependências físicas existentes e utilizadas na escola - Laboratório específico para a Educação Profissional
+     79%      84%                 IN_PATIO_COBERTO  →  Dependências físicas existentes e utilizadas na escola - Pátio coberto
+     76%      65%                 IN_PATIO_DESCOBERTO  →  Dependências físicas existentes e utilizadas na escola - Pátio descoberto
+     44%      77%  [diferencia]   IN_PARQUE_INFANTIL  →  Dependências físicas existentes e utilizadas na escola - Parque infantil
+      2%      10%                 IN_PISCINA  →  Dependências físicas existentes e utilizadas na escola - Piscina
+     57%      52%                 IN_QUADRA_ESPORTES  →  Dependências físicas existentes e utilizadas na escola - Quadra de esportes coberta ou descoberta
+     45%      43%                 IN_QUADRA_ESPORTES_COBERTA  →  Dependências físicas existentes e utilizadas na escola - Quadra de esportes coberta
+     21%      17%                 IN_QUADRA_ESPORTES_DESCOBERTA  →  Dependências físicas existentes e utilizadas na escola - Quadra de esportes descoberta
+     96%      77%                 IN_REFEITORIO  →  Dependências físicas existentes e utilizadas na escola - Refeitório
+     15%      13%                 IN_SALA_ATELIE_ARTES  →  Dependências físicas existentes e utilizadas na escola - Sala/ateliê de artes
+      5%      10%                 IN_SALA_MUSICA_CORAL  →  Dependências físicas existentes e utilizadas na escola - Sala de música/coral
+      4%      10%                 IN_SALA_ESTUDIO_DANCA  →  Dependências físicas existentes e utilizadas na escola - Sala/estúdio de dança
+     27%      34%                 IN_SALA_MULTIUSO  →  Dependências físicas existentes e utilizadas na escola - Sala multiuso (música, dança e artes)
+      1%       2%  [raro]         IN_SALA_ESTUDIO_GRAVACAO  →  Dependências físicas existentes e utilizadas na escola - Estúdio de gravação e edição
+      1%       3%  [raro]         IN_SALA_OFICINAS_EDUC_PROF  →  Dependências físicas existentes e utilizadas na escola - Salas de oficinas da Educação Profissional
+     89%      92%                 IN_SALA_DIRETORIA  →  Dependências físicas existentes e utilizadas na escola - Sala de Diretoria
+     75%      51%                 IN_SALA_LEITURA  →  Dependências físicas existentes e utilizadas na escola - Sala de leitura
+     85%      81%                 IN_SALA_PROFESSOR  →  Dependências físicas existentes e utilizadas na escola - Sala de professores
+      1%      21%                 IN_SALA_REPOUSO_ALUNO  →  Dependências físicas existentes e utilizadas na escola - Sala de repouso para aluno(a)
+     93%      95%                 IN_SECRETARIA  →  Dependências físicas existentes e utilizadas na escola - Sala de Secretaria
+     44%      22%                 IN_SALA_ATENDIMENTO_ESPECIAL  →  Dependências físicas existentes e utilizadas na escola - Sala de Recursos Multifuncionais para Atendimento Educacional Especializado (AEE)
+      7%       2%                 IN_TERREIRAO  →  Dependências físicas existentes e utilizadas na escola - Terreirão (área para prática desportiva e recreação sem cobertura, sem piso e sem edificações)
+      0%       3%  [raro]         IN_VIVEIRO  →  Dependências físicas existentes e utilizadas na escola - Viveiro/criação de animais
+      0%       0%  [raro]         IN_DEPENDENCIAS_OUTRAS  →  Dependências existentes na escola - Nenhuma das dependências relacionadas
+
+====================================================================================================
+RESUMO
+Total: 151 itens em 9 grupos.
+    10  Local de funcionamento do prédio
+    25  Água, energia, esgoto e lixo
+    12  Acessibilidade
+     5  Salas (quantidade e climatização)
+    32  Equipamentos, computadores e internet
+    18  Profissionais da escola (fora os professores)
+     1  Alimentação
+     8  Material pedagógico
+    40  Dependências (espaços da escola)
+Destes, 8 são pares IN_ (tem?) + QT_ (quantos?) do mesmo item, e 3 são códigos (TP_).
+Marcados: 12 básicos · 32 raros · 9 que diferenciam as redes · 95 sem marca
+Atenção: os itens [raro] incluem as opções "não tem" (ex.: IN_AGUA_INEXISTENTE). Raro, ali, é bom sinal.
+
+Fora desta lista (não são infraestrutura): identificação e localização da escola, vínculos e convênios com o poder público,
+mantenedora das privadas, regulamentação, organização do ensino (série/ciclo/módulos) e etapas oferecidas.

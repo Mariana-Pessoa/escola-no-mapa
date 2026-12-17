@@ -94,48 +94,42 @@ a cada dois anos. O app usa como indicador de qualidade das escolas **públicas*
 - Só quem escolheu fazer a prova. O ENEM não é obrigatório. Uma escola onde só os melhores alunos fazem a prova tira média mais alta. Dá para calcular a taxa de participação cruzando com as matrículas do 3º ano no Censo, mas isso fica para depois.
 - Esse indicador reflete a um grupo de alunos. 
 - O INEP **não recomenda** usar esses resultados para gerar rankings de escolas (está no leia-me dos microdados) e não calcula o ENEM por escola desde 2015. A média por escola deste projeto é um cálculo próprio, e não um dado oficial.
-<!--
-Use o IDEB acima como modelo. Perguntas para guiar:
 
-O que é: o que é o ENEM e para que o app usa? (dica: que etapa e quais redes ele cobre?)
-
-Onde baixar: link, edição, data em que você baixou, qual arquivo da pasta DADOS é o que importa, onde salvar.
-
-Como é o arquivo: separador? encoding? tamanho? uma linha é o quê (uma escola? um aluno?)
-  Quais colunas você vai usar?
-
-Armadilhas:
-  - Por que RESULTADOS e PARTICIPANTES não se ligam? (LGPD)
-  - Quem tem CO_ESCOLA preenchido? (nem todo inscrito tem escola)
-  - O arquivo é grande demais para abrir de uma vez → o que o importador precisa fazer?
-  - Os códigos que começam com 600 (não existem no Censo)
-
-Limitações:
-  - Por que a média de escola com poucos alunos engana? O que o app vai fazer com isso?
-  - O ENEM é a única nota pública das particulares, mas só para qual etapa?
--->
 
 ---
 
 ## Censo Escolar (microdados)
 
+
+**O que é:** Pesquisa anual do INEP, respondida pelas próprias escolas, públicas e privadas, com dados declaratórios. É realizada em duas etapas. A primeira coleta informações sobre estabelecimentos de ensino, gestores, turmas, estudantes e profissionais escolares em sala de aula. A segunda reúne informações sobre movimento e rendimento escolar ao final do ano letivo. Para o app, traz informações das duas redes (pública e privada). O app usa o Censo para a infraestrutura da escola (entra no match), o tempo integral (filtro) e a situação de funcionamento (só mostrar escolas em atividade).
+
+**Onde baixar:** https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar
+- Edição 2025, baixada em 2026-10-26.
+- Salvar em `data/raw/microdados_censo_escolar_2025/`. O zip traz 6 tabelas na pasta `dados/`.
+- O app usa 2 delas: `dados/Tabela_Escola_2025_V2.csv` (infraestrutura e situação) e `dados/Tabela_Matricula_2025_V2.csv` (tempo integral).
+- Tem md5 em `dados/md5_microdados_ed_basica_2025.txt` (conferido nas 6 tabelas).
+
+**Como é o arquivo:**
+- Texto em `.csv`, com separador `;` e encoding ISO-8859-1 (Latin-1), igual ao ENEM. Lido como UTF-8, os acentos quebram.
+- Tabela de Escola: uma linha por escola do Brasil inteiro (cerca de 214 mil linhas), 290 colunas, 135 MB.
+- Tabela de Matrícula: também uma linha por escola, com o número de matrículas por etapa (263 colunas). O tempo integral está nas colunas `QT_MAT_<etapa>_INT`, por exemplo `QT_MAT_FUND_AI_INT`.
+- A chave da escola é `CO_ENTIDADE`.
+- A explicação de cada coluna está no dicionário de dados, em `Anexos/ANEXO I - Dicionário de Dados/`, com uma aba por tabela.
+
+**Armadilhas:**
+- Rede e situação vêm como código:
+  - `TP_DEPENDENCIA`: 1 = federal, 2 = estadual, 3 = municipal, 4 = privada.
+  - `TP_SITUACAO_FUNCIONAMENTO`: 1 = em atividade, 2 = paralisada, 3 = extinta no ano do Censo, 4 = extinta em anos anteriores.
+- O arquivo traz escolas fechadas. No Rio são 4.057 escolas, mas só 3.897 em atividade. É preciso filtrar `TP_SITUACAO_FUNCIONAMENTO = 1`.
+- Desde 2025, não tem endereço, CEP nem latitude/longitude. O dicionário de dados diz que esses campos foram retirados e "permanecem disponíveis para consulta pública no Catálogo de Escolas", mas não explica por quê.
+- O telefone também saiu, e esse por LGPD: o dicionário diz que havia registros com telefones pessoais.
+- O arquivo md5 lista os nomes com `_v2` minúsculo, mas os arquivos se chamam `_V2`. Um script que compare os nomes exatos vai falhar.
+
+**Limitações:**
+- O Censo é autodeclarado pela escola (o INEP audita por amostra: Pesquisa de Controle de Qualidade, edições 2011 e 2017).
+- O censo mede insumos, matrículas, infraestrutura e fluxo, mas não avalia diretamente aprendizagem nem qualidade de ensino
 <!--
-Perguntas para guiar:
-
-O que é: quem responde o Censo? Para que o app usa? (dica: infraestrutura, rede, situação)
-
-Onde baixar: link, edição, data, qual das 6 tabelas importa, onde salvar. Tem md5?
-
-Como é o arquivo: separador, encoding, número de colunas. Onde fica a explicação de cada coluna?
-  (dica: dicionário de dados, nos Anexos)
-
-Armadilhas:
-  - Que campos foram retirados em 2025 e por quê? Para onde foram?
-  - Códigos numéricos: TP_DEPENDENCIA 1, 2, 3, 4 = ? TP_SITUACAO_FUNCIONAMENTO = ?
-
-Limitações:
-  - O Censo é autodeclarado pela escola (o INEP audita por amostra:
-    Pesquisa de Controle de Qualidade, edições 2011 e 2017).
+Falta: escolher as colunas de infraestrutura que entram no match.
 -->
 
 ---
