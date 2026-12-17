@@ -13,6 +13,8 @@ Para reproduzir o projeto, baixe cada fonte pelo link indicado e salve no caminh
 | IDEB por escola | 2025 | qualidade das escolas públicas | `ID_ESCOLA` |
 | Censo Escolar (microdados) | 2025 | <!-- ? --> | `CO_ENTIDADE` |
 | Catálogo de Escolas | 2025 | <!-- ? --> | `Código INEP` |
+| Indicadores educacionais (AFD, ATU, HAD, IRD, TDI, taxas de rendimento) | 2025 | <!-- ? --> | `CO_ENTIDADE` |
+| INSE | 2023 | <!-- ? --> | `ID_ESCOLA` |
 
 Todas usam o mesmo **código INEP** (8 dígitos), com nomes de coluna diferentes.
 O código INEP é o id único de cada escola do Brasil que identifica a escola nas diferentes tabelas como chave extrangeira.
@@ -83,7 +85,7 @@ a cada dois anos. O app usa como indicador de qualidade das escolas **públicas*
 - Ausente fica com nota vazia, e vazio não é zero. Em TP_PRESENCA_*, 0 = faltou, 1 = presente e 2 = eliminado. A média só pode usar quem estava presente. Existem zeros de verdade, mas são raros (893 presentes com 0 em matemática).
 - Redação com problema vira 0 de verdade. Se TP_STATUS_REDACAO ≠ 1 (em branco, anulada, fuga ao tema, cópia...), a nota é 0, não vazio. É um zero legítimo, mas é bom saber que ele existe.
 - Rede é código: TP_DEPENDENCIA_ADM_ESC 1 = federal, 2 = estadual, 3 = municipal, 4 = privada. No Rio não há nenhuma municipal, porque a prefeitura praticamente não oferece ensino médio.
--  Códigos que começam com 600 não existem no Censo. Ainda em investigação (143 códigos, 802 alunos).
+- Códigos que começam com `600` não existem no Censo. São uma **máscara**: o INEP troca o código real quando a escola tem menos de 10 participantes, para proteger os alunos. No Rio são 143 códigos (802 alunos). Devem ser descartados, porque não dá para saber qual é a escola.
 
 **Limitações:**
 
@@ -91,6 +93,7 @@ a cada dois anos. O app usa como indicador de qualidade das escolas **públicas*
 - A nota do ENEM só avalia o ensino médio. Escolas que não tem ensino médio ficam sem o indicador.
 - Só quem escolheu fazer a prova. O ENEM não é obrigatório. Uma escola onde só os melhores alunos fazem a prova tira média mais alta. Dá para calcular a taxa de participação cruzando com as matrículas do 3º ano no Censo, mas isso fica para depois.
 - Esse indicador reflete a um grupo de alunos. 
+- O INEP **não recomenda** usar esses resultados para gerar rankings de escolas (está no leia-me dos microdados) e não calcula o ENEM por escola desde 2015. A média por escola deste projeto é um cálculo próprio, e não um dado oficial.
 <!--
 Use o IDEB acima como modelo. Perguntas para guiar:
 
@@ -162,10 +165,150 @@ Limitações / decisões:
 
 ---
 
+## Indicadores educacionais por escola
+
+
+
+O que é: Indicadores calculados a partir do Censo Escolar pelo próprio Inep. Úteis pois já usam uma metodologia pré estabelecida e confiável. Dados das redes Pública e Privada.
+
+Onde baixar: 
+  Cada indicador vem em 3 níveis (escolas, municípios e Brasil/UF). O app usa só o de escolas. Cada pasta traz um MD5_*.txt para conferir o download.
+
+  AFD: 
+    **Onde baixar:** https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/indicadores-educacionais/adequacao-da-formacao-docente
+  - Edição 2025, baixada em 2026-12-09.
+  - dados principais ficam no arquivo "data/raw/AFD/AFD_2025_ESCOLAS/AFD_ESCOLAS_2025.xlsx"
+
+  ATU: 
+    **Onde baixar:** https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/indicadores-educacionais/media-de-alunos-por-turma
+  - Edição 2025, baixada em 2026-12-09.
+  - dados principais ficam no arquivo "data/raw/ATU/ATU_2025_ESCOLAS/ATU_ESCOLAS_2025.xlsx"
+
+  HAD: 
+      **Onde baixar:** https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/indicadores-educacionais/media-de-horas-aula-diaria
+    - Edição 2025, baixada em 2026-12-10.
+    - dados principais ficam no arquivo "data/raw/HAD/HAD_2025_ESCOLAS/HAD_ESCOLAS_2025.xlsx"
+
+  IRD: 
+    **Onde baixar:** https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/indicadores-educacionais/regularidade-do-corpo-docente
+  - Edição 2025, baixada em 2026-12-10.
+  - dados principais ficam no arquivo "data/raw/IRD/IRD_2025_ESCOLAS/IRD_ESCOLAS_2025.xlsx"
+
+  TDI: 
+    **Onde baixar:** https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/indicadores-educacionais/taxas-de-distorcao-idade-serie
+  - Edição 2025, baixada em 2026-12-09.
+  - dados principais ficam no arquivo "data/raw/TDI/TDI_2025_ESCOLAS/TDI_ESCOLAS_2025.xlsx"
+
+  Taxas de rendimento: 
+    **Onde baixar:** https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/indicadores-educacionais/taxas-de-rendimento-escolar
+  - Edição 2025, baixada em 2026-11-24.
+  - dados principais ficam no arquivo "data/raw/tx_rend/tx_rend_escolas_2025/tx_rend_escolas_2025.xlsx"
+
+| Sigla | Indicador | O que mede | Etapas | Pasta em `data/raw/` |
+|---|---|---|---|---|
+| AFD | Adequação da formação docente | % de docências (professor × disciplina × turma) em cada um de 5 grupos, conforme a formação acadêmica é adequada à disciplina que lecionam | infantil, fundamental, médio e EJA | `AFD/` |
+| ATU | Média de alunos por turma | Média oficial de alunos por turma calculada pelo Inep |  infantil, fundamental e médio (também por série) | `ATU/` |
+| HAD | Horas-aula diárias | quantas horas por dia, em média, o aluno passa na escola ou em atividades escolares (aulas, atividades complementares, itinerários do médio e AEE); ajuda a identificar tempo integral |  infantil, fundamental e médio (também por série)| `HAD/` |
+| IRD | Regularidade do docente | o quanto os professores permanecem na mesma escola, olhando os últimos 5 anos (2021 a 2025); nota de 0 (muita troca) a 5 (equipe estável) | uma nota só para a escola toda, sem separar por etapa | `IRD/` |
+| TDI | Distorção idade-série | % de alunos com 2 anos ou mais de atraso em relação à idade esperada para a série | fundamental e médio (também por série) | `TDI/` |
+| — | Taxas de rendimento | % de alunos aprovados, reprovados e que abandonaram a escola no ano | fundamental e médio (também por série) | `tx_rend/` |
+
+
+**Como é o arquivo:**
+- Planilha `.xlsx` (também tem `.ods`), feita para leitura humana: linhas de título antes do cabeçalho técnico e notas explicativas no rodapé.
+- Uma linha por escola, do Brasil inteiro (de 126 mil a 176 mil linhas). Para o Rio, filtrar `CO_MUNICIPIO` = 3304557.
+- As 9 primeiras colunas são iguais nos 6 arquivos. As principais são `CO_ENTIDADE` (código INEP), `NO_ENTIDADE` (nome), `CO_MUNICIPIO` e `NO_DEPENDENCIA` (rede). As outras trazem os valores.
+- A rede vem como **texto** (`Federal`, `Estadual`, `Municipal`, `Privada`), e não como código, como no ENEM.
+- `NO_CATEGORIA` é a localização (`Urbana` ou `Rural`), apesar do nome.
+- O cabeçalho técnico (a linha que começa com `NU_ANO_CENSO`) muda de lugar. O importador deve procurar essa linha, e não pular um número fixo:
+
+  | Arquivo | Linha do cabeçalho | Escolas no Rio | Sem dado |
+  |---|---|---|---|
+  | AFD | 11 | 3.757 | `--` |
+  | ATU | 9 | 3.704 | `--` |
+  | HAD | 9 | 3.704 | célula vazia |
+  | IRD | 11 | 3.325 | a escola não aparece |
+  | TDI | 9 | 2.510 | `--` |
+  | Taxas de rendimento | 9 | 2.511 | `--` |
+
+- O nome da coluna de valor indica a etapa: `ED_INF` (infantil), `CRE` (creche), `PRE` (pré-escola), `FUN` (fundamental), `FUN_AI` (anos iniciais), `FUN_AF` (anos finais), `MED` (médio). Número depois da etapa é a série: `FUN_01` = 1º ano.
+- No AFD, o final da coluna é o grupo de formação (`FUN_AF_CAT_1` = anos finais, grupo 1):
+
+  | Grupo | Formação do docente |
+  |---|---|
+  | 1 | licenciatura (ou bacharelado com complementação pedagógica) na área da disciplina: é a **adequada** |
+  | 2 | bacharelado na área da disciplina, sem complementação pedagógica |
+  | 3 | licenciatura (ou bacharelado com complementação pedagógica) em outra área |
+  | 4 | outra formação superior |
+  | 5 | sem formação superior |
+
+**Armadilhas:**
+- AFD: a nota de 2014 só cita fundamental e médio, mas a planilha de 2025 traz também infantil e EJA
+- HAD: "sem dado" é célula vazia, e não `--`.
+- HAD: é uma média da escola. Um valor intermediário pode misturar turmas de meio período e de tempo integral.
+- IRD: escola sem o indicador não aparece na planilha. Isso não quer dizer muita troca de professores: em geral, parece ser escola nova, sem 5 anos de Censo.
+- Taxas de rendimento: o prefixo da coluna diz a taxa (`1_` = aprovação, `2_` = reprovação, `3_` = abandono).
+
+**Limitações:**
+- Todos esses indicadores são de contexto educacional e não medem qualidade educacional direta.
+- Todos os dados são retirados do Censo, que é declarado pela própria escola.
+- AFD: Não mede qualidade pedagógica nem de desempenho, somente a formação inicial (ignora pós-graduações e formação continuada). 
+- ATU: Baseia-se na matrícula e não na frequência. Não indica qualidade de ensino. É uma média: pode esconder uma turma cheia e outra vazia.
+- HAD: Não captura efetividade pedagógica. Mais horas na escola não quer dizer mais aula: inclui atividades complementares e AEE.
+- IRD: Estabilidade não equivale a qualidade pedagógica. Escolas muito novas ficam sem o indicador, e as relativamente novas tendem a ter IRD menor, talvez por terem tido menos tempo para formar equipe
+- TDI: Estar na idade certa não garante domínio dos conteúdos. Uma taxa alta pode ser de uma escola que acolhe alunos que se atrasaram em outra.
+- Taxa de rendimento: Aprovação não mede qualidade, proficiência. Não leva em consideração aprovação automática, progressão continuada.
+
+
+---
+
+## INSE (nível socioeconômico)
+
+<!--
+O que é: o que mede e de onde vem? (dica: questionário do ...)
+
+Onde baixar: link, edição (atenção: o ano é diferente dos outros), data, onde salvar.
+
+Como é o arquivo: em que linha está o cabeçalho? Onde fica a explicação das colunas?
+  Qual é a chave da escola? E a coluna da rede?
+
+Limitações:
+  - Quais redes do Rio aparecem? Por que isso impede comparar pública x privada?
+  - Para que serve então? (dica: ler o IDEB ao lado de...)
+  - Que cuidado ter ao mostrar isso para uma família, para não virar rótulo da escola?
+-->
+
+---
+
+## Matriz de indicadores
+
+<!--
+Preencher depois das seções acima. Uma linha por indicador.
+Uso no app: match (entra no cálculo) / ao lado (aparece como contexto) / fora.
+Pergunta para decidir: uma escola pode ter um valor ruim aqui sem ser pior para a família?
+-->
+
+| Indicador | O que mede | Ano | Por escola? | Tem privada no Rio? | Uso no app |
+|---|---|---|---|---|---|
+| ATU | alunos por turma, em média | 2025 | sim | sim (1.875) | match |
+| HAD | horas por dia na escola ou em atividades escolares | 2025 | sim | sim (1.875) | match |
+| AFD | formação dos professores adequada à disciplina | 2025 | sim | sim (1.874) | match (só o grupo 1) |
+| IRD | permanência dos professores na escola | 2025 | sim | sim (1.446) | fora da 1ª versão (difícil de explicar, não separa por etapa e prejudica escola nova) |
+| TDI | alunos com 2 anos ou mais de atraso | 2025 | sim | sim (1.236) | ao lado |
+| Taxas de rendimento | aprovação, reprovação e abandono | 2025 | sim | sim (1.236) | ao lado |
+| INSE | nível socioeconômico dos alunos | 2023 | sim | não | ao lado (só públicas) |
+| IDEB | nota do SAEB × aprovação | 2025 | sim | não (aparecem, mas sem nota) | ao lado (só públicas) |
+| ENEM | notas dos alunos nas provas (só ensino médio) | 2025 | sim (média calculada por mim) | sim (350; 340 com 10 alunos ou mais) | match (só ensino médio, com 10 alunos ou mais) |
+| Infraestrutura (Censo) | o que a escola tem (colunas a escolher) | 2025 | sim | sim (1.983) | match |
+| Tempo integral (Censo) | matrículas em tempo integral, por etapa | 2025 | sim | sim | filtro |
+
+---
+
 ## Fontes que avaliei e não uso
 
 <!--
 Liste em 1 linha cada, com o motivo:
+  - SAEB 2025 → (até que nível a planilha vai? e a linha "... e Privada" do Rio?)
   - Evolucional (ranking ENEM) →
   - Guia do GLOBO →
   - Pesquisa de Controle de Qualidade do Censo →
