@@ -1,10 +1,10 @@
 INFRAESTRUTURA NO CENSO ESCOLAR 2025 (Tabela de Escola)
-Gerado pelo Claude em 2026-12-17 a partir do dicionário de dados e de Tabela_Escola_2025_V2.csv.
+Gerado por scripts/infraestrutura_censo.py em 2026-12-17, a partir do dicionário de dados e de Tabela_Escola_2025_V2.csv.
 
 Escolas do Rio em atividade: 1914 públicas (federal + estadual + municipal) e 1983 privadas.
 Colunas: % de escolas que TÊM o item (para quantidades QT_: % com 1 ou mais), entre as que responderam.
 Marcas:  [básico] 95% ou mais nas duas redes  ·  [raro] menos de 5% nas duas redes  ·  [diferencia] diferença de 30 pontos ou mais entre as redes
-Só entram variáveis coletadas em 2025. "88888" (valor extremo marcado pelo INEP) e células vazias foram desconsiderados.
+Só entram variáveis coletadas em 2025. "88888" (valor extremo marcado pelo INEP), células vazias e "9" nas colunas em que 9 = não informado foram desconsiderados.
 
 ====================================================================================================
 LOCAL DE FUNCIONAMENTO DO PRÉDIO  (10 itens)
@@ -46,10 +46,10 @@ LOCAL DE FUNCIONAMENTO DO PRÉDIO  (10 itens)
       0%       0%  [raro]         IN_LIXO_ENTERRA  →  Destinação do lixo - Enterra
       0%       1%  [raro]         IN_LIXO_DESTINO_FINAL_PUBLICO  →  Destinação do lixo - Leva a uma destinação final financiada pelo poder público
       0%       0%  [raro]         IN_LIXO_DESCARTA_OUTRA_AREA  →  Destinação do lixo - Descarta em outra área
-     13%      49%  [diferencia]   IN_TRATAMENTO_LIXO_SEPARACAO  →  Tratamento do lixo/resíduos que a escola realiza - Separação do lixo/resíduos
-      4%       5%                 IN_TRATAMENTO_LIXO_REUTILIZA  →  Tratamento do lixo/resíduos que a escola realiza - Reaproveitamento/reutilização
-      8%      12%                 IN_TRATAMENTO_LIXO_RECICLAGEM  →  Tratamento do lixo/resíduos que a escola realiza - Reciclagem
-     82%      47%  [diferencia]   IN_TRATAMENTO_LIXO_INEXISTENTE  →  Tratamento do lixo/resíduos que a escola realiza - Não faz tratamento
+     13%      48%  [diferencia]   IN_TRATAMENTO_LIXO_SEPARACAO  →  Tratamento do lixo/resíduos que a escola realiza - Separação do lixo/resíduos
+      4%       5%  [raro]         IN_TRATAMENTO_LIXO_REUTILIZA  →  Tratamento do lixo/resíduos que a escola realiza - Reaproveitamento/reutilização
+      8%      11%                 IN_TRATAMENTO_LIXO_RECICLAGEM  →  Tratamento do lixo/resíduos que a escola realiza - Reciclagem
+     82%      46%  [diferencia]   IN_TRATAMENTO_LIXO_INEXISTENTE  →  Tratamento do lixo/resíduos que a escola realiza - Não faz tratamento
 
 ====================================================================================================
 ACESSIBILIDADE  (12 itens)
@@ -215,7 +215,7 @@ Total: 151 itens em 9 grupos.
      8  Material pedagógico
     40  Dependências (espaços da escola)
 Destes, 8 são pares IN_ (tem?) + QT_ (quantos?) do mesmo item, e 3 são códigos (TP_).
-Marcados: 12 básicos · 32 raros · 9 que diferenciam as redes · 95 sem marca
+Marcados: 12 básicos · 33 raros · 9 que diferenciam as redes · 94 sem marca
 Atenção: os itens [raro] incluem as opções "não tem" (ex.: IN_AGUA_INEXISTENTE). Raro, ali, é bom sinal.
 
 Fora desta lista (não são infraestrutura): identificação e localização da escola, vínculos e convênios com o poder público,

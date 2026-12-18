@@ -128,8 +128,46 @@ a cada dois anos. O app usa como indicador de qualidade das escolas **públicas*
 **Limitações:**
 - O Censo é autodeclarado pela escola (o INEP audita por amostra: Pesquisa de Controle de Qualidade, edições 2011 e 2017).
 - O censo mede insumos, matrículas, infraestrutura e fluxo, mas não avalia diretamente aprendizagem nem qualidade de ensino
+- o Censo diz só se o espaço existe e é usado. Não diz o tamanho nem o estado de conservação. Uma "biblioteca" pode ser uma estante.
+- O Censo diz só se o espaço existe e é usado. Não diz o tamanho nem o estado de conservação: uma "biblioteca" pode ser uma estante.
+
+**Infraestrutura que entra no match:**
+
+A lista completa, com a cobertura de cada item no Rio, está em `data/infraestrutura-censo-2025.txt` (gerada por `scripts/infraestrutura_censo.py`). Da Tabela de Escola, ficaram os itens que importam para a família, que variam entre escolas e que dá para explicar em uma frase. A 1ª versão do app foca no ensino fundamental e médio, por isso ficaram de fora itens só da educação infantil (parque infantil, banheiro infantil). Os % são das escolas do Rio em atividade, entre as que responderam.
+
+| Item no app | Coluna(s) | Como explicar para a família | Pública | Privada |
+|---|---|---|---|---|
+| Faz algum tratamento do lixo | `IN_TRATAMENTO_LIXO_INEXISTENTE` = 0 | separa, reaproveita ou recicla o lixo | 18% | 54% |
+| Banheiro acessível | `IN_BANHEIRO_PNE` | banheiro adaptado para pessoas com deficiência ou mobilidade reduzida | 64% | 55% |
+| Elevador | `IN_ACESSIBILIDADE_ELEVADOR` | | 15% | 12% |
+| Rampas | `IN_ACESSIBILIDADE_RAMPAS` | | 47% | 52% |
+| Sala de atendimento especializado | `IN_SALA_ATENDIMENTO_ESPECIAL` | sala de recursos para o atendimento de alunos com deficiência (AEE) | 44% | 22% |
+| Todas as salas climatizadas | `QT_SALAS_UTILIZA_CLIMATIZADAS` ≥ `QT_SALAS_UTILIZADAS` | todas as salas de aula têm ar-condicionado ou climatização | 86% | 73% |
+| Alunos usam computador ou tablet | `IN_DESKTOP_ALUNO`, `IN_COMP_PORTATIL_ALUNO` ou `IN_TABLET_ALUNO` | a escola tem computador, notebook ou tablet para os alunos | 95% | 87% |
+| Lousa digital | `IN_EQUIP_LOUSA_DIGITAL` | quadro interativo, ligado a computador | 12% | 12% |
+| Biblioteca ou sala de leitura | `IN_BIBLIOTECA_SALA_LEITURA` | | 84% | 72% |
+| Laboratório de ciências | `IN_LABORATORIO_CIENCIAS` | | 18% | 20% |
+| Laboratório de informática | `IN_LABORATORIO_INFORMATICA` | | 44% | 31% |
+| Auditório | `IN_AUDITORIO` | | 39% | 21% |
+| Refeitório | `IN_REFEITORIO` | | 96% | 77% |
+| Quadra coberta | `IN_QUADRA_ESPORTES_COBERTA` | quadra de esportes com cobertura | 45% | 43% |
+| Piscina | `IN_PISCINA` | | 2% | 10% |
+| Área verde | `IN_AREA_VERDE` | área com vegetação ou gramado | 42% | 28% |
+| Horta | `IN_AREA_PLANTIO` | área de horta ou plantio | 26% | 10% |
+| Sala de artes | `IN_SALA_ATELIE_ARTES` | | 15% | 13% |
+| Sala de música | `IN_SALA_MUSICA_CORAL` | sala de música ou coral | 5% | 10% |
+| Sala de dança | `IN_SALA_ESTUDIO_DANCA` | | 4% | 10% |
+| Psicólogo | `QT_PROF_PSICOLOGO` > 0 | psicólogo escolar | 1% | 23% |
+| Bibliotecário | `QT_PROF_BIBLIOTECARIO` > 0 | bibliotecário ou auxiliar de biblioteca | 31% | 21% |
+| Coordenador de turno ou disciplina | `QT_PROF_COORDENADOR` > 0 | | 33% | 64% |
+| Monitores de laboratório e tecnologia | `QT_PROF_MONITORES` > 0 | técnicos ou monitores de laboratório e de tecnologia educacional | 6% | 20% |
+| Equipe de primeiros socorros | `QT_PROF_SAUDE` > 0 | bombeiro brigadista, enfermeiro, técnico de enfermagem ou socorrista | 1% | 11% |
+| Segurança | `QT_PROF_SEGURANCA` > 0 | segurança, guarda ou vigia patrimonial | 5% | 10% |
+
 <!--
-Falta: escolher as colunas de infraestrutura que entram no match.
+Descrição vazia = o nome já se explica.
+Profissionais: "tem pelo menos 1" na 1ª versão (são quantidades; 88888 = valor extremo, desconsiderar).
+Lixo: nenhuma escola do Brasil marcou "não faz tratamento" junto com outra opção, e 251 não informaram (9).
 -->
 
 ---
