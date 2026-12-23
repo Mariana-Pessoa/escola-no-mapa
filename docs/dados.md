@@ -178,7 +178,7 @@ Lixo: nenhuma escola do Brasil marcou "não faz tratamento" junto com outra opç
 **Onde baixar:** https://anonymousdata.inep.gov.br/analytics/saw.dll?Portal
 A página tem interface para consultar os dados e também para exportar. Não tem link direto para o arquivo.
 - Baixada em 2026-10-26.
-- Salvar em `data/raw/catalago-de-escolas/`.
+- Salvar em `data/raw/catalogo-de-escolas/`.
 - O app usa `Tabela da lista das escolas RJ - Detalhado.csv` (13.029 escolas do estado do RJ).
 - A exportação para em **100.000 linhas** sem avisar. O `Tabela da lista das escolas TODAS.csv` tem exatamente 100.000 linhas: segue a ordem do código INEP (RO, AC, AM... BA) e para no meio de MG, então o RJ nem aparece. Para contornar, filtrar por UF antes de exportar.
 
@@ -371,4 +371,4 @@ Pergunta para decidir: uma escola pode ter um valor ruim aqui sem ser pior para 
 - **Guia das Escolas (O Globo)**: mapa interativo do jornal para comparar colégios de ensino fundamental e médio, com cerca de 190 escolas em 48 bairros do Rio (perto de 400 somando São Paulo). Traz mensalidade e filtro por faixa de preço (a edição de 2026 apontou reajuste médio perto de 8%, segundo o IBGE), ENEM comparado à média da cidade, infraestrutura do Censo Escolar e um questionário pedagógico de 25 perguntas respondido pelas escolas. Seria ótimo principalmente pela mensalidade, que nenhuma fonte pública tem, mas é conteúdo jornalístico protegido por direitos autorais, então não dá para copiar para o app. O ENEM e a infraestrutura vêm das mesmas fontes públicas que o app já usa.
 - **Evolucional (ranking do ENEM)**: empresa de educação que publica um ranking das escolas pela média do ENEM, calculada a partir dos microdados do INEP. O app já calcula a própria média direto da fonte oficial (ver [ENEM](#enem-microdados)), sem depender da metodologia de um terceiro, e o INEP não recomenda usar o ENEM para ranking de escolas.
 - **Pesquisa de Controle de Qualidade do Censo**: auditoria do INEP que visita uma amostra de escolas para conferir o que elas declararam no Censo. É antiga (edições 2011 e 2017) e amostral, e não diz quais escolas foram auditadas, então não ajuda a avaliar uma escola específica. Serve só para saber que o Censo tem alguma checagem (ver [Censo Escolar](#censo-escolar-microdados)).
-- **Estimar mensalidade**: até onde sei, nenhuma base pública traz a mensalidade por escola.
+- **Estimar mensalidade**: até onde sei, nenhuma base pública traz a mensalidade por escola. E uma estimativa não funcionaria: o preço depende de turno (integral, semi-integral ou meio período) e série, muito mais do que do bairro. A ideia para o futuro (fora da 1ª versão) é a **mensalidade colaborativa**: a família informa o valor que recebeu, sabendo que está contribuindo, e o app mostra só a faixa, quando houver relatos suficientes.
