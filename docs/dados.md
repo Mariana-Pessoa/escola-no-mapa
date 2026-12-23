@@ -9,15 +9,15 @@ Para reproduzir o projeto, baixe cada fonte pelo link indicado e salve no caminh
 
 | Fonte | Edição | Para quê | Chave da escola |
 |---|---|---|---|
-| ENEM (microdados) | 2025 | <!-- para que o app usa? --> | `CO_ESCOLA` |
-| IDEB por escola | 2025 | qualidade das escolas públicas | `ID_ESCOLA` |
-| Censo Escolar (microdados) | 2025 | <!-- ? --> | `CO_ENTIDADE` |
-| Catálogo de Escolas | 2025 | <!-- ? --> | `Código INEP` |
-| Indicadores educacionais (AFD, ATU, HAD, IRD, TDI, taxas de rendimento) | 2025 | <!-- ? --> | `CO_ENTIDADE` |
-| INSE | 2023 | <!-- ? --> | `ID_ESCOLA` |
+| ENEM (microdados) | 2025 | desempenho no ensino médio, públicas e privadas (match, só escolas com 10 alunos ou mais) | `CO_ESCOLA` |
+| IDEB por escola | 2025 | qualidade das escolas públicas (ao lado, privada não tem) | `ID_ESCOLA` |
+| Censo Escolar (microdados) | 2025 | lista das escolas em atividade, infraestrutura (match) e tempo integral (filtro) | `CO_ENTIDADE` |
+| Catálogo de Escolas | 2025 | endereço e latitude/longitude, para pôr a escola no mapa | `Código INEP` |
+| Indicadores educacionais (AFD, ATU, HAD, IRD, TDI, taxas de rendimento) | 2025 | alunos por turma, horas na escola e formação dos professores (match); atraso escolar e rendimento (ao lado) | `CO_ENTIDADE` |
+| INSE | 2023 | em dúvida; se entrar, contexto do IDEB nas públicas | `ID_ESCOLA` |
 
 Todas usam o mesmo **código INEP** (8 dígitos), com nomes de coluna diferentes.
-O código INEP é o id único de cada escola do Brasil que identifica a escola nas diferentes tabelas como chave extrangeira.
+O código INEP é o id único de cada escola do Brasil que identifica a escola nas diferentes tabelas como chave estrangeira.
 
 ---
 
@@ -128,7 +128,6 @@ a cada dois anos. O app usa como indicador de qualidade das escolas **públicas*
 **Limitações:**
 - O Censo é autodeclarado pela escola (o INEP audita por amostra: Pesquisa de Controle de Qualidade, edições 2011 e 2017).
 - O censo mede insumos, matrículas, infraestrutura e fluxo, mas não avalia diretamente aprendizagem nem qualidade de ensino
-- o Censo diz só se o espaço existe e é usado. Não diz o tamanho nem o estado de conservação. Uma "biblioteca" pode ser uma estante.
 - O Censo diz só se o espaço existe e é usado. Não diz o tamanho nem o estado de conservação: uma "biblioteca" pode ser uma estante.
 
 **Infraestrutura que entra no match:**
@@ -174,26 +173,39 @@ Lixo: nenhuma escola do Brasil marcou "não faz tratamento" junto com outra opç
 
 ## Catálogo de Escolas
 
-<!--
-Perguntas para guiar:
+**O que é:** Reúne endereço, telefone e informações gerais da oferta educacional das escolas brasileiras de educação básica. Para o app é importante porque, desde 2025, é a única fonte de endereço e de latitude/longitude das escolas (o Censo deixou de trazer esses campos). É o que permite colocar as escolas no mapa.
 
-O que é: para que o app usa? (dica: é a única fonte de ...)
+**Onde baixar:** https://anonymousdata.inep.gov.br/analytics/saw.dll?Portal
+A página tem interface para consultar os dados e também para exportar. Não tem link direto para o arquivo.
+- Baixada em 2026-10-26.
+- Salvar em `data/raw/catalago-de-escolas/`.
+- O app usa `Tabela da lista das escolas RJ - Detalhado.csv` (13.029 escolas do estado do RJ).
+- A exportação para em **100.000 linhas** sem avisar. O `Tabela da lista das escolas TODAS.csv` tem exatamente 100.000 linhas: segue a ordem do código INEP (RO, AC, AM... BA) e para no meio de MG, então o RJ nem aparece. Para contornar, filtrar por UF antes de exportar.
 
-Onde baixar: aqui NÃO tem link direto. Escreva o PASSO A PASSO que você fez no painel
-  (onde clicou, que filtros usou, qual opção de exportação escolheu). Inclua a data.
-  E o limite de 100.000 linhas: o que acontece e como contornar?
 
-Como é o arquivo: é diferente dos outros do INEP (separador? encoding? BOM?)
-  Como vem o endereço? (um campo só ou separado?)
+**Como é o arquivo:**
+- Diferente dos outros arquivos do INEP: separador `,` (e não `;`) e encoding **UTF-8 com BOM** (e não Latin-1). Para ler em Python, usar `encoding="utf-8-sig"`, senão o nome da 1ª coluna vem com o BOM grudado.
+- Uma linha por escola, 19 colunas. A chave é `Código INEP`.
+- O endereço vem num campo só, com o CEP no meio: `PRAIA DO ZUMBI, 25 ZUMBI. 21930-155 Rio de Janeiro - RJ.`. No Rio, 85 escolas têm o número "0" (provavelmente "sem número").
+- Latitude e longitude em colunas separadas, com ponto decimal (`-22.92253821`).
+- A situação vem em texto na coluna `Restrição de Atendimento` (por exemplo, `ESCOLA EM FUNCIONAMENTO E SEM RESTRIÇÃO DE ATENDIMENTO`, `ESCOLA PARALISADA`).
 
-Armadilhas:
-  - Escolas sem latitude/longitude: quantas no Rio? De qual rede?
-  - Escolas que estão no Catálogo mas não no Censo 2025.
+**Armadilhas:**
+- No Rio são 4.153 escolas no Catálogo, e **925 não têm latitude/longitude**: 799 privadas, 66 municipais, 55 estaduais e 5 federais. Dessas, 733 estão em atividade no Censo 2025. Todas as 925 têm CEP no endereço.
+- As coordenadas que existem caem todas dentro do município do Rio.
+- O Catálogo e o Censo 2025 não têm as mesmas escolas:
+  - 265 escolas estão no Catálogo e não estão no Censo 2025. Todas são privadas, e 213 aparecem no Catálogo como "em funcionamento".
+  - 136 escolas em atividade no Censo 2025 não estão no Catálogo: 134 privadas, 1 estadual e 1 municipal.
+  - Suspeita (não confirmada): o Catálogo exportado em 26/10 ainda não estava na mesma edição do Censo. Conferir no painel o ano de referência.
 
-Limitações / decisões:
-  - Telefone: por que o app NÃO guarda.
-  - Escolas sem coordenada: o que o app vai fazer (geocodificação pelo endereço/CEP, guardando a precisão).
--->
+**Limitações:**
+- Limites de exportação e análise em lote.
+- Atualização anual (defasagem no dia a dia).
+
+**Decisões:**
+- A lista de escolas do app vem do Censo (só as em atividade). Do Catálogo entram o endereço e a coordenada, cruzando pelo código INEP. As 265 que só estão no Catálogo ficam de fora, e as 136 que só estão no Censo ficam sem endereço até a próxima edição do Catálogo.
+- Escolas sem coordenada: geocodificar pelo endereço ou CEP, guardando a precisão (endereço exato ou só CEP).
+- Telefone: o app não guarda. O próprio Censo tirou o telefone por LGPD, porque havia telefones pessoais entre os registros.
 
 ---
 
@@ -296,26 +308,43 @@ Onde baixar:
 
 ## INSE (nível socioeconômico)
 
-<!--
-O que é: o que mede e de onde vem? (dica: questionário do ...)
+**O que é:** Indicador de Nível Socioeconômico dos alunos da escola, calculado pelo INEP a partir do **questionário do aluno do SAEB 2023**. As perguntas tratam dos bens que a família tem em casa (geladeira, banheiros, quartos, celular com internet...) e da escolaridade dos pais ou responsáveis. Responderam os alunos do 5º e do 9º ano do fundamental e da 3ª/4ª série do médio, em escolas com pelo menos 10 alunos na série avaliada. O resultado é uma escala em 8 níveis: Nível I é o mais baixo e Nível VIII o mais alto. A descrição de cada nível está na nota técnica. **Uso no app: em dúvida.** Só existe para escolas públicas e pode não fazer sentido para a família. Fica documentado por enquanto.
 
-Onde baixar: link, edição (atenção: o ano é diferente dos outros), data, onde salvar.
+**Onde baixar:** https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/indicadores-educacionais/nivel-socioeconomico
+- Edição **2023**, e não 2025 como as outras fontes: o INSE vem do SAEB, que é aplicado a cada dois anos.
+- Baixada em 2026-12-10. 
+- Salvar em `data/raw/INSE/`. Vem um xlsx por nível (escolas, municípios, estados e Brasil) e a nota técnica em PDF (`indicador_nivel_socioeconomico_saeb_2023_nota_tecnica.pdf`).
+- O arquivo por escola é `INSE_2023_escolas.xlsx`.
 
-Como é o arquivo: em que linha está o cabeçalho? Onde fica a explicação das colunas?
-  Qual é a chave da escola? E a coluna da rede?
+**Como é o arquivo:**
+- Excel com duas abas: `INSE_ESC_2023` (os dados) e `Dicionário` (a explicação de cada coluna).
+- O cabeçalho já está na **linha 1**, diferente do IDEB e dos indicadores educacionais, que têm linhas de título antes.
+- Uma linha por escola, cerca de 70 mil no Brasil.
+- A chave da escola é `ID_ESCOLA`. A rede vem em `TP_TIPO_REDE`: 1 = federal, 2 = estadual, 3 = municipal. **Não existe código para privada.**
+- Colunas principais:
+  - `MEDIA_INSE`: média do indicador dos alunos da escola.
+  - `INSE_CLASSIFICACAO`: o nível, em texto (`Nível I` a `Nível VIII`).
+  - `PC_NIVEL_1` a `PC_NIVEL_8`: % de alunos da escola em cada nível. Nível sem aluno pode vir como `0` ou como célula vazia: tratar as duas como 0.
+  - `QTD_ALUNOS_INSE`: quantos alunos entraram no cálculo.
+- O município vem em `CO_MUNICIPIO` (Rio = `3304557`).
 
-Limitações:
-  - Quais redes do Rio aparecem? Por que isso impede comparar pública x privada?
-  - Para que serve então? (dica: ler o IDEB ao lado de...)
-  - Que cuidado ter ao mostrar isso para uma família, para não virar rótulo da escola?
--->
+**No Rio:**
+- São 1.213 escolas: 947 municipais, 248 estaduais e 18 federais. Nenhuma privada.
+- Todas estão em atividade no Censo 2025. Elas cobrem 1.213 das 1.914 escolas públicas em atividade (63%). As que faltam não têm as séries avaliadas ou têm menos de 10 alunos nelas.
+- Os valores são concentrados: 869 escolas no Nível IV e 274 no Nível V. A média vai de 3,6 a 6,25.
+
+**Limitações:**
+- **Não dá para comparar pública com privada.** As escolas públicas fazem o SAEB todas (é censitário), mas as privadas fazem só por amostra, e o INEP não divulga o resultado por escola privada.
+- É de 2023: os alunos de hoje não são os mesmos que responderam.
+- Serve para ler o IDEB ao lado: um IDEB médio numa escola que atende alunos de nível socioeconômico mais baixo pode representar mais trabalho da escola do que o mesmo IDEB numa escola de nível mais alto.
+- Cuidado ao mostrar para a família: o INSE descreve quem a escola atende, não a qualidade da escola. Se entrar no app, deve aparecer só como contexto, com uma frase explicando. Não deve entrar no match, nem servir para ordenar ou filtrar, e não pode virar rótulo ("escola nível II").
 
 ---
 
 ## Matriz de indicadores
 
 <!--
-Preencher depois das seções acima. Uma linha por indicador.
+Uma linha por indicador.
 Uso no app: match (entra no cálculo) / ao lado (aparece como contexto) / fora.
 Pergunta para decidir: uma escola pode ter um valor ruim aqui sem ser pior para a família?
 -->
@@ -328,7 +357,7 @@ Pergunta para decidir: uma escola pode ter um valor ruim aqui sem ser pior para 
 | IRD | permanência dos professores na escola | 2025 | sim | sim (1.446) | fora da 1ª versão (difícil de explicar, não separa por etapa e prejudica escola nova) |
 | TDI | alunos com 2 anos ou mais de atraso | 2025 | sim | sim (1.236) | ao lado |
 | Taxas de rendimento | aprovação, reprovação e abandono | 2025 | sim | sim (1.236) | ao lado |
-| INSE | nível socioeconômico dos alunos | 2023 | sim | não | ao lado (só públicas) |
+| INSE | nível socioeconômico dos alunos | 2023 | sim | não | em dúvida (se entrar, ao lado e só públicas) |
 | IDEB | nota do SAEB × aprovação | 2025 | sim | não (aparecem, mas sem nota) | ao lado (só públicas) |
 | ENEM | notas dos alunos nas provas (só ensino médio) | 2025 | sim (média calculada por mim) | sim (350; 340 com 10 alunos ou mais) | match (só ensino médio, com 10 alunos ou mais) |
 | Infraestrutura (Censo) | o que a escola tem (colunas a escolher) | 2025 | sim | sim (1.983) | match |
@@ -338,11 +367,8 @@ Pergunta para decidir: uma escola pode ter um valor ruim aqui sem ser pior para 
 
 ## Fontes que avaliei e não uso
 
-<!--
-Liste em 1 linha cada, com o motivo:
-  - SAEB 2025 → (até que nível a planilha vai? e a linha "... e Privada" do Rio?)
-  - Evolucional (ranking ENEM) →
-  - Guia do GLOBO →
-  - Pesquisa de Controle de Qualidade do Censo →
-  - Estimar mensalidade com dados públicos →
--->
+- **SAEB 2025** (`data/raw/SAEB/saeb_2025_brasil_estados_municipios_censitario.xlsx`): os resultados vão só até o município, sem escola. A linha "Total - Federal, Estadual, Municipal e Privada" do Rio tem os mesmos números da linha só das públicas, porque a privada entra no SAEB só por amostra. O SAEB é a prova (português e matemática no 5º e 9º ano e na 3ª/4ª série do médio, a cada dois anos); o IDEB é um índice calculado a partir dela (nota do SAEB × aprovação, ver [IDEB por escola](#ideb-por-escola)). A planilha do IDEB por escola já traz a nota do SAEB de cada escola (`VL_NOTA_MATEMATICA_<ano>`, `VL_NOTA_PORTUGUES_<ano>`, `VL_NOTA_MEDIA_<ano>`), então o app pega o SAEB por ali. O que só o SAEB tem, como a % de alunos em cada nível de proficiência, não vem nem nesta planilha (que é por município) nem no IDEB. Esse dado existe nos microdados do SAEB (aluno a aluno, com o código da escola), mas os de 2025 ainda não saíram: os mais recentes são de 2023 (conferido em 2026-12-23). Ficou para uma possível 2ª versão: continua sendo só das públicas (as privadas são amostra), dá bastante trabalho (pesos amostrais, mínimo de alunos) e acrescenta pouco à nota que o IDEB já traz. Pode valer se o IDEB parecer abstrato demais para a família (um exemplo inventado: "62% aprenderam o adequado em matemática" é mais claro que "nota 5,8").
+- **Guia das Escolas (O Globo)**: mapa interativo do jornal para comparar colégios de ensino fundamental e médio, com cerca de 190 escolas em 48 bairros do Rio (perto de 400 somando São Paulo). Traz mensalidade e filtro por faixa de preço (a edição de 2026 apontou reajuste médio perto de 8%, segundo o IBGE), ENEM comparado à média da cidade, infraestrutura do Censo Escolar e um questionário pedagógico de 25 perguntas respondido pelas escolas. Seria ótimo principalmente pela mensalidade, que nenhuma fonte pública tem, mas é conteúdo jornalístico protegido por direitos autorais, então não dá para copiar para o app. O ENEM e a infraestrutura vêm das mesmas fontes públicas que o app já usa.
+- **Evolucional (ranking do ENEM)**: empresa de educação que publica um ranking das escolas pela média do ENEM, calculada a partir dos microdados do INEP. O app já calcula a própria média direto da fonte oficial (ver [ENEM](#enem-microdados)), sem depender da metodologia de um terceiro, e o INEP não recomenda usar o ENEM para ranking de escolas.
+- **Pesquisa de Controle de Qualidade do Censo**: auditoria do INEP que visita uma amostra de escolas para conferir o que elas declararam no Censo. É antiga (edições 2011 e 2017) e amostral, e não diz quais escolas foram auditadas, então não ajuda a avaliar uma escola específica. Serve só para saber que o Censo tem alguma checagem (ver [Censo Escolar](#censo-escolar-microdados)).
+- **Estimar mensalidade**: até onde sei, nenhuma base pública traz a mensalidade por escola.
